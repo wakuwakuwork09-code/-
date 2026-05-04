@@ -5,23 +5,29 @@ interface DescriptionProps {
   readonly publishedAt: string
 }
 
-const descriptionText = `今回の動画では、話題のトピックについて徹底的に解説していきます。
-初心者の方でも分かるように、基本的な概念から丁寧に説明しています。
+const descriptionText = `チャンネル登録・高評価よろしくお願いします！
+コメント欄で感想もお待ちしています。
 
 ▼ タイムスタンプ
 0:00 オープニング
-1:23 基本概念の説明
-5:45 実践デモ
-10:30 応用テクニック
-15:00 よくある質問
-20:15 まとめ
+1:30 本編スタート
+5:45 見どころ①
+10:30 見どころ②
+15:00 クライマックス
+20:15 エンディング
 
-▼ 参考リンク
-公式ドキュメント: https://example.com/docs
-関連記事: https://example.com/blog
+▼ おすすめ動画
+前回の動画もぜひチェックしてください！
 
-チャンネル登録と高評価をお願いします！
-コメント欄で質問もお待ちしています。`
+▼ SNS
+Twitter: @channel_official
+Instagram: @channel_official
+TikTok: @channel_official
+
+▼ お仕事のご依頼
+business@example.com
+
+#YouTube #エンタメ #おすすめ`
 
 export function Description({ views, publishedAt }: DescriptionProps) {
   const [expanded, setExpanded] = useState(false)
@@ -32,8 +38,7 @@ export function Description({ views, publishedAt }: DescriptionProps) {
       onClick={() => !expanded && setExpanded(true)}
     >
       <p className="font-medium">
-        {views} 回視聴 · {publishedAt}{" "}
-        <span className="text-blue-700">#プログラミング #初心者</span>
+        {views} 回視聴 · {publishedAt}
       </p>
       <p
         className={`mt-2 whitespace-pre-line ${expanded ? "" : "line-clamp-3"}`}

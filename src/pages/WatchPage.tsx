@@ -18,10 +18,12 @@ export function WatchPage() {
       <div className="flex flex-col lg:flex-row gap-6">
         <div className="flex-1 min-w-0">
           <div className="aspect-video bg-black rounded-xl overflow-hidden">
-            <img
-              src={video.thumbnail}
-              alt={video.title}
-              className="w-full h-full object-cover"
+            <iframe
+              src={`https://www.youtube.com/embed/${video.id}`}
+              title={video.title}
+              className="w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
             />
           </div>
 
@@ -44,7 +46,7 @@ export function WatchPage() {
                   )}
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  登録者 120万人
+                  登録者 {video.subscribers}
                 </p>
               </div>
               <button
